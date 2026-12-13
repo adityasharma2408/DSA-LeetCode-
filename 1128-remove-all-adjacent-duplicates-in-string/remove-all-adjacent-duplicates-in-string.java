@@ -1,16 +1,19 @@
 class Solution {
     public String removeDuplicates(String s) {
-     char [] arr=new char[s.length()];
-     int n=0;
-     for (int i=0;i<s.length();i++){
-            if(n>0&& arr[n-1]==s.charAt(i)){
-                n--;
+        Stack<Character> st=new Stack<>();
+
+        for (int i=0;i<s.length();i++){
+            char ch=s.charAt(i);
+            if(!st.isEmpty() && st.peek()==ch){
+                st.pop();
             }
-    else{
-        arr[n]=s.charAt(i);
-        n++;
+            else
+        st.push(ch);
+        }
+    StringBuilder ans=new StringBuilder();
+    for(char a:st){
+        ans.append(a);
     }
-     }   
-     return new String(arr,0,n);
+    return ans.toString();
     }
 }
